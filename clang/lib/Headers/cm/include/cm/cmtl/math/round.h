@@ -52,9 +52,9 @@ template<typename IntT, typename FloatT, int width>
 CM_INLINE vector<IntT, width> round_fast(vector<FloatT, width> arg) {
   detail_round_fast::arg_type_check<FloatT, IntT>();
 
-  Mask<width> is_negative(arg < 0.0);
-  vector<FloatT, width> delta = 0.5;
-  vector<FloatT, width> delta_for_neg = -0.5;
+  Mask<width> is_negative(arg < FloatT(0.0));
+  vector<FloatT, width> delta = FloatT(0.5);
+  vector<FloatT, width> delta_for_neg = FloatT(-0.5);
   delta.merge(delta_for_neg, is_negative.get());
   return arg + delta;
 }
@@ -73,7 +73,7 @@ template<typename IntT, typename FloatT,
     std::enable_if_t<std::is_integral<IntT>::value, int> = 0>
 CM_INLINE IntT round_fast(FloatT arg) {
   detail_round_fast::arg_type_check<FloatT, IntT>();
-  return arg + (arg < 0.0 ? -0.5 : 0.5);
+  return arg + (arg < FloatT(0.0) ? FloatT(-0.5) : FloatT(0.5));
 }
 
 } // namespace math
